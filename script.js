@@ -11,6 +11,7 @@ const root=document.documentElement;document.getElementById('theme').onclick=()=
     try { await account.createEmailPasswordSession(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value); message('loginMessage', 'Login berhasil.'); }
     catch (error) { message('loginMessage', error.message || 'Login gagal.', true); }
   });
+  document.getElementById('githubLogin')?.addEventListener('click', () => account.createOAuth2Session('github', window.location.origin + '/#login-success', window.location.origin + '/#login-error'));
   document.getElementById('registerForm')?.addEventListener('submit', async (event) => {
     event.preventDefault(); message('registerMessage', 'Memproses...');
     try { await account.create(Appwrite.ID.unique(), document.getElementById('registerEmail').value, document.getElementById('registerPassword').value, document.getElementById('registerName').value); message('registerMessage', 'Akun dibuat. Silakan login.'); }
