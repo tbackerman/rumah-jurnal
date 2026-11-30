@@ -1,0 +1,1 @@
+const root=document.documentElement;document.getElementById('theme').onclick=()=>{root.classList.toggle('dark');document.getElementById('theme').textContent=root.classList.contains('dark')?'☾':'☼'};document.getElementById('hamb').onclick=()=>document.getElementById('nav').classList.toggle('open');
